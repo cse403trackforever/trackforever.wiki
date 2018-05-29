@@ -15,6 +15,16 @@ export class ConvertGithubService implements ConvertService {
 }
 ```
 
+#### Converting to a TrackForeverProject
+
+- The `hash` and `prevHash` fields should be initialized empty.
+
+- The `source` field should be consistent with the source name in `ImportOptions` in `import/import-page/import-page.component.ts`.
+
+- The `timeCreated`, `timeUpdated`, and `timeClosed` fields are UNIX timestamps in seconds.
+
+- The `id` field of each issue should match its key in the issues map. 
+
 ### Create the import component
 
 Use `ng generate component import-[source]-form` in the same folder to generate an import component, and extend `ImportComponent`. The Typescript file for this component should be short and look something like this:
