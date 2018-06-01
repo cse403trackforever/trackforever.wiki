@@ -17,7 +17,14 @@ export class ConvertGithubService implements ConvertService {
 
 #### Converting to a TrackForeverProject
 
-- The `hash` and `prevHash` fields should be initialized empty.
+- After initializing the rest of a project or issue's fields, use the following to assign the hash field:
+
+```Typescript
+project.hash = SyncService.getHash(project, false);
+issue.hash = SyncService.getHash(issue, false);
+```
+
+- The `prevHash` fields should be initialized empty.
 
 - The `source` field should be consistent with the source name in `ImportOptions` in `import/import-page/import-page.component.ts`.
 
